@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Finale | Valentine's Day</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@300;500;700&family=Dancing+Script:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Audio Control -->
+    <div class="audio-control" id="audio-control">
+        <i class="fas fa-volume-mute" id="audio-icon"></i>
+    </div>
+    <audio id="bg-music" loop>
+        <source src="assets/bgm.mp3" type="audio/mp3">
+        <!-- Fallback if audio file is missing -->
+    </audio>
+
+    <!-- 1. Boot Sequence -->
+    <section id="boot-screen" class="boot-screen">
+        <div class="terminal-text" id="terminal-text"></div>
+    </section>
+
+    <!-- Main Content Wrapper (Hidden initially) -->
+    <main id="main-content" class="hidden">
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="main-title">The Grand Finale</h1>
+            <p class="subtitle">A Journey of Love & Code</p>
+            <div class="scroll-indicator">
+                <span>Scroll to Begin</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- 2. Journey Timeline -->
+        <section id="timeline" class="section timeline-section">
+            <h2 class="section-title">Our Journey</h2>
+            <div class="timeline-container">
+                <div class="timeline-item" data-day="Rose Day" data-msg="The start of something beautiful.">
+                    <div class="icon">🌹</div>
+                    <div class="content">Rose Day</div>
+                </div>
+                <div class="timeline-item" data-day="Chocolate Day" data-msg="Sweet moments shared together.">
+                    <div class="icon">🍫</div>
+                    <div class="content">Chocolate Day</div>
+                </div>
+                <div class="timeline-item" data-day="Teddy Day" data-msg="Comfort and warm hugs.">
+                    <div class="icon">🧸</div>
+                    <div class="content">Teddy Day</div>
+                </div>
+                <div class="timeline-item" data-day="Promise Day" data-msg="A vow to be there, always.">
+                    <div class="icon">🤍</div>
+                    <div class="content">Promise Day</div>
+                </div>
+                <div class="timeline-item" data-day="Hug Day" data-msg="Embracing our love.">
+                    <div class="icon">🤗</div>
+                    <div class="content">Hug Day</div>
+                </div>
+                <div class="timeline-item" data-day="Kiss Day" data-msg="Sealing our bond.">
+                    <div class="icon">💗</div>
+                    <div class="content">Kiss Day</div>
+                </div>
+            </div>
+            <div id="timeline-message" class="timeline-message hidden-msg"></div>
+        </section>
+
+        <!-- 3. Gamer + Tech Profile -->
+        <section id="profile" class="section profile-section">
+            <h2 class="section-title">Player Profiles</h2>
+            <div class="profile-cards">
+                <div class="card glass-panel" data-tilt>
+                    <div class="avatar-placeholder"><i class="fas fa-crown"></i></div>
+                    <h3>Manvi</h3>
+                    <p class="role">Player 1</p>
+                    <div class="stats">
+                        <div class="stat-row"><span>Main</span> <span>Reyna (Valorant)</span></div>
+                        <div class="stat-row"><span>Coding</span> <span>Legendary</span></div>
+                        <div class="stat-row"><span>Happiness</span> <span>MAX</span></div>
+                    </div>
+                </div>
+                <div class="card glass-panel" data-tilt>
+                    <div class="avatar-placeholder"><i class="fas fa-heart"></i></div>
+                    <h3>Darsh</h3>
+                    <p class="role">Player 2 (Support)</p>
+                    <div class="stats">
+                        <div class="stat-row"><span>Role</span> <span>Dev & Guardian</span></div>
+                        <div class="stat-row"><span>Mission</span> <span>Make Her Smile</span></div>
+                        <div class="stat-row"><span>Status</span> <span>In Love</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Photo Memory Gallery -->
+        <section id="gallery" class="section gallery-section">
+            <h2 class="section-title">Captured Memories</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="us.jpeg" alt="Us"></div>
+                <div class="gallery-item"><img src="smile.jpeg" alt="Smile"></div>
+                <div class="gallery-item"><img src="vibe.jpeg" alt="Vibe"></div>
+            </div>
+        </section>
+
+        <!-- 5. Final Love Letter -->
+        <section id="letter" class="section letter-section">
+            <div class="letter-container glass-panel">
+                <h2 class="handwritten-title">My Dearest Manvi,</h2>
+                <div id="typewriter-letter" class="letter-body">
+                    <!-- Text will be typed here via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Grand Finale Interaction -->
+        <section id="finale" class="section finale-section">
+            <button id="final-btn" class="glow-button">Unlock Final Surprise ❤️</button>
+        </section>
+
+    </main>
+
+    <!-- 7. Ending Screen (Overlay) -->
+    <div id="ending-screen" class="ending-screen hidden">
+        <div class="close-btn" id="close-ending">
+            <i class="fas fa-times"></i>
+        </div>
+
+        <!-- Question Phase -->
+        <div id="valentine-question" class="question-container">
+            <h1 class="animate-pop">Will you be my Valentine? 🌹</h1>
+            <div class="btn-group">
+                <button id="yes-btn" class="glow-button">YES! ❤️</button>
+                <button id="no-btn" class="glow-button" style="position: relative;">No 😢</button>
+            </div>
+        </div>
+
+        <!-- Success Phase (Hidden initially) -->
+        <div id="valentine-success" class="final-message-container hidden">
+            <h1 class="animate-pop">Happy Valentine's Day!</h1>
+            <p class="animate-fade">You are my greatest adventure.</p>
+            <div class="heart-pulse">❤️</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
